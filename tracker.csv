@@ -1,0 +1,241 @@
+Record_ID,Unit,Section,Holder,LIN,NSN,Item,Qty_Auth,Qty_On_Hand,Unit_Price,Last_Signed,Last_Inventoried,Shortage_Status,Shortage_Opened,Shortage_Closed,Action
+SHR-0001,Charlie Co,Water Plt,SSG Cordell,C27718,5072-01-985-8712,"Computer, laptop ruggedized",6,6,3190.0,2026-06-23,2026-12-13,None,,,
+SHR-0002,Alpha Co,2nd Plt,SSG Ostrander,T12890,2531-01-159-2359,"Tool kit, general mechanic",1,1,3875.0,2026-07-09,2026-11-21,None,,,
+SHR-0003,Bravo Co,Supply Sec,SGT Mabry,G33210,1794-01-749-2109,"Generator set, 3kW",4,3,12960.0,2026-06-26,2026-10-06,Open,2026-09-23,,Lateral transfer
+SHR-0004,Alpha Co,2nd Plt,SSG Ostrander,P71136,3479-01-666-2912,"Pump, fuel transfer",4,4,6430.0,2026-08-21,2026-11-28,None,,,
+SHR-0005,HHC,S1 Admin,CPT Halvard,L55803,3590-01-936-7359,"Light set, area",1,1,2260.0,2026-11-02,2026-12-04,None,,,
+SHR-0006,Charlie Co,Fuel Plt,1LT Sabine,M18802,3596-01-916-1338,"Multimeter, digital",3,3,415.0,2026-09-29,2026-12-09,None,,,
+SHR-0007,Bravo Co,Supply Sec,SGT Mabry,B44620,2642-01-609-6601,"Binocular, modular",1,1,1540.0,2026-07-02,2026-12-02,None,,,
+SHR-0008,FSC,Shop Office,SSG Brennick,M18802,6634-01-176-9480,"Multimeter, digital",3,3,415.0,2026-11-09,2026-08-23,None,,,
+SHR-0009,Alpha Co,Maint Sec,SFC Tallis,N04567,4983-01-680-1825,Night vision device,1,1,4210.0,2026-08-27,2026-11-15,None,,,
+SHR-0010,FSC,Shop Office,SSG Brennick,G33210,4027-01-874-8656,"Generator set, 3kW",8,8,12960.0,2026-08-30,2026-11-30,None,,,
+SHR-0011,Bravo Co,2nd Plt,SSG Brennick,N04567,4285-01-224-8290,Night vision device,1,1,4210.0,2026-08-11,2026-11-27,None,,,
+SHR-0012,HHC,S6 Commo,1LT Sabine,T12890,1356-01-952-3041,"Tool kit, general mechanic",6,6,3875.0,2026-09-21,2026-10-02,None,,,
+SHR-0013,HHC,S3 Ops,SSG Pruett,Z01234,1838-01-129-9658,"Radio set, manpack",6,6,18450.0,2026-07-16,2026-11-14,None,,,
+SHR-0014,Charlie Co,Maint Sec,SFC Vantreese,N04567,2139-01-952-3048,Night vision device,8,6,4210.0,2026-06-10,2026-11-30,Open,2026-09-27,,Requisition
+SHR-0015,HHC,S6 Commo,1LT Sabine,R31187,5061-01-468-6346,"Range finder, laser",1,1,8760.0,2026-06-05,2026-11-28,None,,,
+SHR-0016,FSC,Recovery,SSG Ostrander,K90015,4798-01-188-3107,"Tent, expandable shelter",6,5,7825.0,2026-08-24,2026-10-05,Open,2026-10-14,,Requisition
+SHR-0017,HHC,S1 Admin,CPT Halvard,G33210,4891-01-710-9266,"Generator set, 3kW",4,4,12960.0,2026-07-12,2026-11-24,None,,,
+SHR-0018,Charlie Co,Water Plt,SSG Cordell,R31187,4825-01-812-9482,"Range finder, laser",3,3,8760.0,2026-08-12,2026-11-17,None,,,
+SHR-0019,Charlie Co,Water Plt,SSG Cordell,R31187,1989-01-858-9961,"Range finder, laser",6,4,8760.0,2026-06-16,2026-10-23,Open,2026-11-26,,Requisition
+SHR-0020,FSC,Recovery,SSG Ostrander,S29907,4344-01-261-2334,"Shop set, small arms",2,2,9240.0,2026-09-11,2026-12-07,None,,,
+SHR-0021,FSC,Recovery,SSG Ostrander,G33210,2176-01-222-9365,"Generator set, 3kW",3,3,12960.0,2026-12-02,2026-11-26,Closed,2026-06-17,2026-07-19,Lateral transfer
+SHR-0022,Charlie Co,Maint Sec,SFC Vantreese,H40021,1466-01-109-7348,"Heater, space, multifuel",8,8,1875.0,2026-08-22,2026-11-19,None,,,
+SHR-0023,FSC,Recovery,SSG Ostrander,C27718,5654-01-199-6364,"Computer, laptop ruggedized",2,2,3190.0,2026-06-18,2026-12-12,None,,,
+SHR-0024,FSC,Recovery,SSG Ostrander,Z01234,2327-01-322-2008,"Radio set, manpack",2,2,18450.0,2026-11-06,2026-11-17,None,,,
+SHR-0025,Charlie Co,Water Plt,SSG Cordell,B44620,6999-01-169-9174,"Binocular, modular",2,0,1540.0,2026-07-19,2026-08-16,Open,2026-10-03,,Requisition
+SHR-0026,HHC,S3 Ops,SSG Pruett,M18802,3082-01-506-2621,"Multimeter, digital",1,1,415.0,2026-10-21,2026-11-18,None,,,
+SHR-0027,FSC,Tool Room,1LT Sabine,S29907,3993-01-761-8652,"Shop set, small arms",2,2,9240.0,2026-06-25,2026-11-18,None,,,
+SHR-0028,Charlie Co,Maint Sec,SFC Vantreese,K90015,3736-01-115-2096,"Tent, expandable shelter",2,2,7825.0,2026-07-28,2026-11-19,None,,,
+SHR-0029,FSC,Recovery,SSG Ostrander,K90015,3106-01-833-5572,"Tent, expandable shelter",2,2,7825.0,2026-07-23,2026-12-01,None,,,
+SHR-0030,FSC,Recovery,SSG Ostrander,G33210,6047-01-176-6560,"Generator set, 3kW",1,1,12960.0,2026-08-07,2026-11-23,None,,,
+SHR-0031,Bravo Co,Supply Sec,SGT Mabry,T12890,3193-01-722-5802,"Tool kit, general mechanic",1,1,3875.0,2026-08-07,2026-12-02,None,,,
+SHR-0032,FSC,Recovery,SSG Ostrander,W60941,6685-01-365-9191,"Water can rack, trailer",2,2,980.0,2026-09-19,2026-11-21,None,,,
+SHR-0033,Charlie Co,Maint Sec,SFC Vantreese,K90015,4003-01-598-3230,"Tent, expandable shelter",4,4,7825.0,2026-09-02,2026-10-17,None,,,
+SHR-0034,FSC,Tool Room,1LT Sabine,N04567,5335-01-920-7292,Night vision device,8,8,4210.0,2026-12-04,2026-11-22,None,,,
+SHR-0035,Bravo Co,1st Plt,SGT Quillen,C27718,5166-01-331-2300,"Computer, laptop ruggedized",2,2,3190.0,2026-06-17,2026-12-06,None,,,
+SHR-0036,Bravo Co,2nd Plt,SSG Brennick,K90015,4901-01-823-7559,"Tent, expandable shelter",6,6,7825.0,2026-09-13,2026-11-19,None,,,
+SHR-0037,Charlie Co,Water Plt,SSG Cordell,C27718,3519-01-911-9206,"Computer, laptop ruggedized",3,3,3190.0,2026-07-20,2026-12-02,None,,,
+SHR-0038,Bravo Co,Supply Sec,SGT Mabry,S29907,7018-01-829-1493,"Shop set, small arms",4,4,9240.0,2026-12-02,2026-11-16,None,,,
+SHR-0039,Alpha Co,1st Plt,1LT Sabine,H40021,4373-01-794-2642,"Heater, space, multifuel",1,1,1875.0,2026-07-02,2026-11-24,None,,,
+SHR-0040,Charlie Co,Fuel Plt,1LT Sabine,W60941,1698-01-808-8453,"Water can rack, trailer",4,4,980.0,2026-09-21,2026-12-09,None,,,
+SHR-0041,Alpha Co,2nd Plt,SSG Ostrander,G33210,2582-01-270-6541,"Generator set, 3kW",8,8,12960.0,2026-10-31,2026-10-03,None,,,
+SHR-0042,Bravo Co,1st Plt,SGT Quillen,B44620,2123-01-372-5679,"Binocular, modular",2,2,1540.0,2026-10-01,2026-11-14,None,,,
+SHR-0043,Bravo Co,2nd Plt,SSG Brennick,Z01234,6815-01-907-2737,"Radio set, manpack",3,3,18450.0,2026-11-03,2026-12-08,None,,,
+SHR-0044,FSC,Shop Office,SSG Brennick,T12890,6890-01-596-1247,"Tool kit, general mechanic",8,8,3875.0,2026-07-06,2026-11-15,None,,,
+SHR-0045,HHC,S1 Admin,CPT Halvard,R31187,3811-01-391-2290,"Range finder, laser",8,8,8760.0,2026-09-20,2026-12-02,None,,,
+SHR-0046,Bravo Co,Supply Sec,SGT Mabry,S29907,1936-01-398-4866,"Shop set, small arms",2,2,9240.0,2026-09-19,2026-11-23,None,,,
+SHR-0047,Bravo Co,2nd Plt,SSG Brennick,L55803,4400-01-945-6358,"Light set, area",2,2,2260.0,2026-11-10,2026-12-08,None,,,
+SHR-0048,Alpha Co,Maint Sec,SFC Tallis,N04567,3991-01-330-1545,Night vision device,2,2,4210.0,2026-07-03,2026-11-24,None,,,
+SHR-0049,FSC,Recovery,SSG Ostrander,N04567,4292-01-271-4672,Night vision device,2,2,4210.0,2026-12-02,2026-11-11,Closed,2026-07-25,2026-08-04,Search / found
+SHR-0050,Alpha Co,Maint Sec,SFC Tallis,T12890,2087-01-417-4857,"Tool kit, general mechanic",3,3,3875.0,2026-08-17,2026-11-29,None,,,
+SHR-0051,HHC,S3 Ops,SSG Pruett,T12890,3388-01-404-8921,"Tool kit, general mechanic",4,4,3875.0,2026-11-28,2026-11-12,Closed,2026-03-13,2026-04-15,Requisition
+SHR-0052,Charlie Co,Maint Sec,SFC Vantreese,N04567,1311-01-144-4919,Night vision device,3,3,4210.0,2026-10-21,2026-12-13,None,,,
+SHR-0053,FSC,Shop Office,SSG Brennick,R31187,2181-01-646-5302,"Range finder, laser",8,8,8760.0,2026-11-02,2026-12-04,None,,,
+SHR-0054,Bravo Co,2nd Plt,SSG Brennick,T12890,2286-01-129-2074,"Tool kit, general mechanic",2,1,3875.0,2026-11-25,2026-11-27,Open,2026-10-27,,Lateral transfer
+SHR-0055,HHC,S3 Ops,SSG Pruett,S29907,4822-01-768-7791,"Shop set, small arms",2,2,9240.0,2026-09-21,2026-11-14,None,,,
+SHR-0056,Bravo Co,2nd Plt,SSG Brennick,W60941,6632-01-116-9390,"Water can rack, trailer",6,6,980.0,2026-05-30,2026-12-08,None,,,
+SHR-0057,HHC,S1 Admin,CPT Halvard,B44620,1134-01-647-2027,"Binocular, modular",2,2,1540.0,2026-06-03,2026-11-22,None,,,
+SHR-0058,HHC,S3 Ops,SSG Pruett,G33210,2465-01-360-5231,"Generator set, 3kW",8,8,12960.0,2026-09-20,2026-12-12,None,,,
+SHR-0059,Alpha Co,Maint Sec,SFC Tallis,B44620,5723-01-508-5139,"Binocular, modular",2,0,1540.0,2026-11-18,2026-08-27,Open,2026-10-27,,Requisition
+SHR-0060,HHC,S1 Admin,CPT Halvard,C27718,1670-01-189-4454,"Computer, laptop ruggedized",2,2,3190.0,2026-08-12,2026-11-16,None,,,
+SHR-0061,HHC,S1 Admin,CPT Halvard,M18802,6737-01-520-1263,"Multimeter, digital",1,1,415.0,2026-08-28,2026-11-16,None,,,
+SHR-0062,Bravo Co,1st Plt,SGT Quillen,L55803,1882-01-196-2014,"Light set, area",1,1,2260.0,2026-09-10,2026-11-23,None,,,
+SHR-0063,HHC,S1 Admin,CPT Halvard,C27718,3550-01-757-1474,"Computer, laptop ruggedized",6,6,3190.0,2026-12-08,2026-11-18,None,,,
+SHR-0064,FSC,Tool Room,1LT Sabine,T12890,6010-01-783-8625,"Tool kit, general mechanic",8,8,3875.0,2026-05-01,2026-11-04,None,,,
+SHR-0065,Bravo Co,1st Plt,SGT Quillen,K90015,5527-01-617-8529,"Tent, expandable shelter",1,1,7825.0,2026-11-18,2026-11-27,None,,,
+SHR-0066,Charlie Co,Water Plt,SSG Cordell,R31187,2972-01-913-4784,"Range finder, laser",1,1,8760.0,2026-10-26,2026-11-25,None,,,
+SHR-0067,Alpha Co,1st Plt,1LT Sabine,M18802,6757-01-935-5703,"Multimeter, digital",1,1,415.0,2026-06-06,2026-11-17,None,,,
+SHR-0068,FSC,Shop Office,SSG Brennick,T12890,5231-01-514-4016,"Tool kit, general mechanic",8,8,3875.0,2026-06-23,2026-12-08,None,,,
+SHR-0069,Alpha Co,2nd Plt,SSG Ostrander,M18802,1785-01-329-6150,"Multimeter, digital",6,6,415.0,2026-10-23,2026-12-04,None,,,
+SHR-0070,Bravo Co,Supply Sec,SGT Mabry,N04567,3170-01-674-5579,Night vision device,1,1,4210.0,2026-11-25,2026-12-12,None,,,
+SHR-0071,Charlie Co,Water Plt,SSG Cordell,H40021,1215-01-386-1566,"Heater, space, multifuel",3,2,1875.0,2026-07-24,2026-09-13,Open,2026-09-16,,Lateral transfer
+SHR-0072,FSC,Tool Room,1LT Sabine,P71136,2941-01-760-5117,"Pump, fuel transfer",2,2,6430.0,2026-02-23,2026-11-17,None,,,
+SHR-0073,Bravo Co,1st Plt,SGT Quillen,W60941,2676-01-785-2949,"Water can rack, trailer",1,1,980.0,2026-11-09,2026-11-14,None,,,
+SHR-0074,Charlie Co,Water Plt,SSG Cordell,M18802,5459-01-530-3560,"Multimeter, digital",8,8,415.0,2026-09-03,2026-12-09,Closed,2026-05-01,2026-06-05,Lateral transfer
+SHR-0075,Alpha Co,Maint Sec,SFC Tallis,G33210,1024-01-866-2612,"Generator set, 3kW",6,6,12960.0,2026-06-26,2026-11-30,None,,,
+SHR-0076,HHC,S1 Admin,CPT Halvard,G33210,4364-01-128-6431,"Generator set, 3kW",1,1,12960.0,2026-08-17,2026-11-30,None,,,
+SHR-0077,HHC,S3 Ops,SSG Pruett,M18802,4976-01-352-3296,"Multimeter, digital",1,1,415.0,2026-09-20,2026-12-09,Closed,2026-11-01,2026-11-17,Search / found
+SHR-0078,Alpha Co,Maint Sec,SFC Tallis,T12890,2611-01-341-2444,"Tool kit, general mechanic",6,6,3875.0,2026-09-02,2026-11-29,None,,,
+SHR-0079,Charlie Co,Water Plt,SSG Cordell,M18802,4990-01-434-5874,"Multimeter, digital",4,4,415.0,2026-11-23,2026-12-01,None,,,
+SHR-0080,FSC,Tool Room,1LT Sabine,G33210,3406-01-278-2066,"Generator set, 3kW",1,1,12960.0,2026-07-22,2026-12-13,None,,,
+SHR-0081,Alpha Co,2nd Plt,SSG Ostrander,L55803,4230-01-617-9045,"Light set, area",3,3,2260.0,2026-06-06,2026-12-10,None,,,
+SHR-0082,Charlie Co,Fuel Plt,1LT Sabine,W60941,1767-01-835-2498,"Water can rack, trailer",6,5,980.0,2026-09-29,2026-11-21,Open,2026-10-07,,Requisition
+SHR-0083,Charlie Co,Water Plt,SSG Cordell,C27718,1968-01-473-8115,"Computer, laptop ruggedized",1,1,3190.0,2026-06-16,2026-10-31,Closed,2026-09-24,2026-10-09,Search / found
+SHR-0084,Alpha Co,1st Plt,1LT Sabine,R31187,4265-01-274-4423,"Range finder, laser",3,1,8760.0,2026-08-01,2026-11-30,Open,2026-11-23,,Lateral transfer
+SHR-0085,HHC,S1 Admin,CPT Halvard,H40021,6978-01-463-5517,"Heater, space, multifuel",6,6,1875.0,2026-11-02,2026-11-20,None,,,
+SHR-0086,Alpha Co,Maint Sec,SFC Tallis,R31187,1179-01-663-9251,"Range finder, laser",1,1,8760.0,2026-06-13,2026-12-10,None,,,
+SHR-0087,Bravo Co,1st Plt,SGT Quillen,Z01234,6276-01-406-7762,"Radio set, manpack",4,4,18450.0,2026-11-29,2026-11-15,None,,,
+SHR-0088,Charlie Co,Water Plt,SSG Cordell,R31187,4335-01-312-7710,"Range finder, laser",2,2,8760.0,2026-09-17,2026-12-13,None,,,
+SHR-0089,Bravo Co,1st Plt,SGT Quillen,G33210,4850-01-218-7455,"Generator set, 3kW",6,6,12960.0,2026-10-19,2026-10-01,None,,,
+SHR-0090,HHC,S1 Admin,CPT Halvard,T12890,1738-01-240-5977,"Tool kit, general mechanic",3,3,3875.0,2026-10-03,2026-09-05,None,,,
+SHR-0091,HHC,S1 Admin,CPT Halvard,S29907,3390-01-550-2524,"Shop set, small arms",2,0,9240.0,2026-06-28,2026-11-28,Open,2026-10-19,,FLIPL
+SHR-0092,Bravo Co,2nd Plt,SSG Brennick,G33210,3192-01-894-4406,"Generator set, 3kW",1,1,12960.0,2026-06-27,2026-12-12,None,,,
+SHR-0093,Charlie Co,Fuel Plt,1LT Sabine,Z01234,1669-01-441-8681,"Radio set, manpack",3,3,18450.0,2026-11-05,2026-11-19,None,,,
+SHR-0094,Bravo Co,Supply Sec,SGT Mabry,R31187,3459-01-684-9931,"Range finder, laser",3,3,8760.0,2026-10-28,2026-11-29,None,,,
+SHR-0095,Alpha Co,2nd Plt,SSG Ostrander,K90015,2258-01-642-5471,"Tent, expandable shelter",3,3,7825.0,2026-10-26,2026-12-01,None,,,
+SHR-0096,Bravo Co,Supply Sec,SGT Mabry,B44620,4695-01-163-6120,"Binocular, modular",4,2,1540.0,2026-09-17,2026-12-07,Open,2026-10-09,,Requisition
+SHR-0097,HHC,S6 Commo,1LT Sabine,P71136,2040-01-773-9555,"Pump, fuel transfer",6,6,6430.0,2026-07-31,2026-11-27,None,,,
+SHR-0098,Charlie Co,Water Plt,SSG Cordell,P71136,3336-01-570-3646,"Pump, fuel transfer",2,2,6430.0,2026-10-24,2026-12-07,Closed,2026-06-14,2026-06-26,Lateral transfer
+SHR-0099,FSC,Shop Office,SSG Brennick,S29907,3868-01-382-4504,"Shop set, small arms",2,2,9240.0,2026-09-10,2026-11-28,None,,,
+SHR-0100,Bravo Co,2nd Plt,SSG Brennick,N04567,4928-01-288-2700,Night vision device,1,1,4210.0,2026-06-03,2026-12-12,None,,,
+SHR-0101,Alpha Co,Maint Sec,SFC Tallis,W60941,3968-01-342-8051,"Water can rack, trailer",4,4,980.0,2026-09-22,2026-11-17,None,,,
+SHR-0102,FSC,Tool Room,1LT Sabine,Z01234,2561-01-579-6962,"Radio set, manpack",2,2,18450.0,2026-06-30,2026-10-11,None,,,
+SHR-0103,Alpha Co,Maint Sec,SFC Tallis,S29907,2031-01-594-9220,"Shop set, small arms",2,2,9240.0,2026-08-02,2026-11-28,None,,,
+SHR-0104,FSC,Recovery,SSG Ostrander,C27718,2433-01-215-1676,"Computer, laptop ruggedized",2,2,3190.0,2026-09-14,2026-11-27,None,,,
+SHR-0105,Alpha Co,1st Plt,1LT Sabine,M18802,3810-01-224-1000,"Multimeter, digital",1,1,415.0,2026-10-22,2026-09-17,None,,,
+SHR-0106,HHC,S3 Ops,SSG Pruett,H40021,1620-01-720-3517,"Heater, space, multifuel",3,2,1875.0,2026-08-18,2026-11-22,Open,2026-10-30,,Lateral transfer
+SHR-0107,Bravo Co,Supply Sec,SGT Mabry,P71136,2051-01-751-9148,"Pump, fuel transfer",2,2,6430.0,2026-09-28,2026-11-21,None,,,
+SHR-0108,Bravo Co,Supply Sec,SGT Mabry,H40021,2037-01-104-7326,"Heater, space, multifuel",2,2,1875.0,2026-09-20,2026-11-29,None,,,
+SHR-0109,Bravo Co,2nd Plt,SSG Brennick,K90015,3384-01-679-4836,"Tent, expandable shelter",1,1,7825.0,2026-10-14,2026-11-23,None,,,
+SHR-0110,Charlie Co,Water Plt,SSG Cordell,C27718,2001-01-422-9590,"Computer, laptop ruggedized",1,1,3190.0,2026-10-16,2026-11-29,None,,,
+SHR-0111,Bravo Co,Supply Sec,SGT Mabry,P71136,5248-01-463-8107,"Pump, fuel transfer",3,3,6430.0,2026-09-10,2026-11-25,Closed,2026-02-26,2026-04-01,Lateral transfer
+SHR-0112,Bravo Co,2nd Plt,SSG Brennick,R31187,6856-01-160-1293,"Range finder, laser",3,3,8760.0,2026-11-29,2026-11-18,Closed,2026-09-07,2026-10-12,Lateral transfer
+SHR-0113,HHC,S3 Ops,SSG Pruett,M18802,4021-01-116-1702,"Multimeter, digital",6,6,415.0,2026-12-02,2026-11-20,None,,,
+SHR-0114,FSC,Tool Room,1LT Sabine,G33210,6237-01-369-4850,"Generator set, 3kW",2,2,12960.0,2026-08-12,2026-11-30,None,,,
+SHR-0115,FSC,Tool Room,1LT Sabine,M18802,2542-01-954-4944,"Multimeter, digital",6,6,415.0,2026-05-02,2026-11-22,None,,,
+SHR-0116,FSC,Recovery,SSG Ostrander,R31187,3441-01-816-9001,"Range finder, laser",1,0,8760.0,2026-07-24,2026-12-11,Open,2026-09-19,,Requisition
+SHR-0117,FSC,Shop Office,SSG Brennick,W60941,5961-01-414-6732,"Water can rack, trailer",1,1,980.0,2026-08-29,2026-11-27,Closed,2026-04-14,2026-05-19,Lateral transfer
+SHR-0118,HHC,S3 Ops,SSG Pruett,K90015,3135-01-579-9838,"Tent, expandable shelter",4,4,7825.0,2026-06-07,2026-10-16,None,,,
+SHR-0119,Bravo Co,2nd Plt,SSG Brennick,N04567,3345-01-126-2072,Night vision device,1,1,4210.0,2026-06-28,2026-12-01,None,,,
+SHR-0120,Alpha Co,1st Plt,1LT Sabine,P71136,5921-01-329-5006,"Pump, fuel transfer",2,2,6430.0,2026-11-07,2026-11-27,None,,,
+SHR-0121,HHC,S6 Commo,1LT Sabine,C27718,5713-01-487-8274,"Computer, laptop ruggedized",8,6,3190.0,2026-08-11,2026-09-18,Open,2026-10-27,,Requisition
+SHR-0122,FSC,Recovery,SSG Ostrander,N04567,3504-01-184-7623,Night vision device,6,6,4210.0,2026-06-23,2026-09-27,None,,,
+SHR-0123,Alpha Co,2nd Plt,SSG Ostrander,P71136,5249-01-208-3624,"Pump, fuel transfer",3,3,6430.0,2026-09-19,2026-11-21,None,,,
+SHR-0124,HHC,S6 Commo,1LT Sabine,N04567,3314-01-789-2717,Night vision device,3,3,4210.0,2026-12-03,2026-12-07,None,,,
+SHR-0125,HHC,S3 Ops,SSG Pruett,S29907,3848-01-825-1562,"Shop set, small arms",1,1,9240.0,2026-11-07,2026-11-14,None,,,
+SHR-0126,HHC,S3 Ops,SSG Pruett,R31187,5282-01-277-8215,"Range finder, laser",8,8,8760.0,2026-06-09,2026-12-07,None,,,
+SHR-0127,Bravo Co,Supply Sec,SGT Mabry,R31187,2492-01-422-2441,"Range finder, laser",4,4,8760.0,2026-06-25,2026-11-22,None,,,
+SHR-0128,Charlie Co,Fuel Plt,1LT Sabine,R31187,3795-01-363-4820,"Range finder, laser",1,1,8760.0,2026-11-23,2026-12-07,None,,,
+SHR-0129,Bravo Co,Supply Sec,SGT Mabry,T12890,3140-01-747-8791,"Tool kit, general mechanic",4,4,3875.0,2026-10-01,2026-11-26,None,,,
+SHR-0130,Bravo Co,2nd Plt,SSG Brennick,N04567,1713-01-478-8871,Night vision device,2,2,4210.0,2026-10-21,2026-11-19,None,,,
+SHR-0131,Bravo Co,1st Plt,SGT Quillen,L55803,1816-01-441-5535,"Light set, area",2,2,2260.0,2026-09-19,2026-11-07,None,,,
+SHR-0132,FSC,Tool Room,1LT Sabine,C27718,2083-01-956-3460,"Computer, laptop ruggedized",6,6,3190.0,2025-11-28,2026-11-16,None,,,
+SHR-0133,Bravo Co,2nd Plt,SSG Brennick,H40021,4233-01-512-9626,"Heater, space, multifuel",6,6,1875.0,2026-08-09,2026-11-22,None,,,
+SHR-0134,HHC,S6 Commo,1LT Sabine,K90015,5167-01-379-5704,"Tent, expandable shelter",2,0,7825.0,2026-10-17,2026-10-17,Open,2026-11-13,,Requisition
+SHR-0135,Bravo Co,Supply Sec,SGT Mabry,Z01234,3067-01-719-3690,"Radio set, manpack",2,2,18450.0,2026-07-01,2026-12-04,None,,,
+SHR-0136,HHC,S1 Admin,CPT Halvard,P71136,5786-01-371-2709,"Pump, fuel transfer",3,3,6430.0,2026-08-09,2026-09-16,None,,,
+SHR-0137,HHC,S6 Commo,1LT Sabine,C27718,1246-01-249-8190,"Computer, laptop ruggedized",6,6,3190.0,2026-07-16,2026-11-15,None,,,
+SHR-0138,Alpha Co,1st Plt,1LT Sabine,P71136,3898-01-949-4279,"Pump, fuel transfer",6,6,6430.0,2026-08-15,2026-11-17,None,,,
+SHR-0139,FSC,Shop Office,SSG Brennick,S29907,4424-01-687-6328,"Shop set, small arms",4,4,9240.0,2026-05-29,2026-12-13,None,,,
+SHR-0140,Bravo Co,1st Plt,SGT Quillen,L55803,2394-01-825-9688,"Light set, area",1,1,2260.0,2026-09-30,2026-12-02,None,,,
+SHR-0141,Bravo Co,Supply Sec,SGT Mabry,N04567,2472-01-979-9946,Night vision device,2,2,4210.0,2026-08-24,2026-12-07,None,,,
+SHR-0142,Bravo Co,1st Plt,SGT Quillen,W60941,2493-01-757-2815,"Water can rack, trailer",2,2,980.0,2026-07-26,2026-12-04,None,,,
+SHR-0143,Charlie Co,Fuel Plt,1LT Sabine,T12890,2590-01-528-3994,"Tool kit, general mechanic",2,2,3875.0,2026-08-26,2026-12-06,None,,,
+SHR-0144,Bravo Co,Supply Sec,SGT Mabry,P71136,2370-01-795-2304,"Pump, fuel transfer",8,8,6430.0,2026-07-07,2026-11-22,None,,,
+SHR-0145,Charlie Co,Fuel Plt,1LT Sabine,S29907,3689-01-553-8947,"Shop set, small arms",1,1,9240.0,2026-07-28,2026-09-21,None,,,
+SHR-0146,Alpha Co,Maint Sec,SFC Tallis,Z01234,2795-01-259-4294,"Radio set, manpack",2,2,18450.0,2026-11-29,2026-12-13,None,,,
+SHR-0147,Alpha Co,1st Plt,1LT Sabine,B44620,4423-01-348-7537,"Binocular, modular",8,8,1540.0,2026-08-14,2026-12-01,None,,,
+SHR-0148,Bravo Co,2nd Plt,SSG Brennick,W60941,6821-01-346-6635,"Water can rack, trailer",1,0,980.0,2026-09-02,2026-12-05,Open,2026-09-18,,Requisition
+SHR-0149,FSC,Tool Room,1LT Sabine,K90015,2807-01-819-6552,"Tent, expandable shelter",3,2,7825.0,2025-12-17,2026-09-10,Open,2026-12-03,,Requisition
+SHR-0150,Charlie Co,Water Plt,SSG Cordell,L55803,1989-01-178-4232,"Light set, area",1,1,2260.0,2026-07-05,2026-11-30,None,,,
+SHR-0151,HHC,S3 Ops,SSG Pruett,T12890,1963-01-516-6389,"Tool kit, general mechanic",4,4,3875.0,2026-12-07,2026-11-16,None,,,
+SHR-0152,Bravo Co,1st Plt,SGT Quillen,B44620,4433-01-292-7875,"Binocular, modular",1,1,1540.0,2026-07-18,2026-09-06,None,,,
+SHR-0153,Bravo Co,Supply Sec,SGT Mabry,B44620,2651-01-532-5324,"Binocular, modular",6,6,1540.0,2026-08-08,2026-11-17,None,,,
+SHR-0154,Alpha Co,2nd Plt,SSG Ostrander,S29907,1573-01-679-4450,"Shop set, small arms",8,8,9240.0,2026-07-23,2026-12-13,None,,,
+SHR-0155,Bravo Co,Supply Sec,SGT Mabry,L55803,3149-01-958-6484,"Light set, area",1,1,2260.0,2026-09-27,2026-11-30,None,,,
+SHR-0156,Alpha Co,Maint Sec,SFC Tallis,K90015,4047-01-422-8983,"Tent, expandable shelter",3,3,7825.0,2026-10-11,2026-11-20,None,,,
+SHR-0157,Bravo Co,Supply Sec,SGT Mabry,S29907,4447-01-667-5375,"Shop set, small arms",4,4,9240.0,2026-10-06,2026-12-05,None,,,
+SHR-0158,HHC,S3 Ops,SSG Pruett,N04567,4488-01-607-9863,Night vision device,2,2,4210.0,2026-08-10,2026-12-08,None,,,
+SHR-0159,Bravo Co,1st Plt,SGT Quillen,P71136,5805-01-660-9383,"Pump, fuel transfer",2,2,6430.0,2026-11-21,2026-12-01,Closed,2026-08-28,2026-09-14,Requisition
+SHR-0160,Alpha Co,1st Plt,1LT Sabine,K90015,1236-01-624-4857,"Tent, expandable shelter",2,2,7825.0,2026-07-04,2026-11-18,Closed,2026-10-11,2026-10-27,Lateral transfer
+SHR-0161,Charlie Co,Fuel Plt,1LT Sabine,W60941,4813-01-743-5738,"Water can rack, trailer",3,3,980.0,2026-11-23,2026-11-28,None,,,
+SHR-0162,Bravo Co,2nd Plt,SSG Brennick,T12890,6985-01-516-5391,"Tool kit, general mechanic",1,1,3875.0,2026-11-14,2026-11-15,None,,,
+SHR-0163,Bravo Co,1st Plt,SGT Quillen,B44620,3261-01-673-5856,"Binocular, modular",1,0,1540.0,2026-11-17,2026-11-19,Open,2026-10-15,,Requisition
+SHR-0164,Bravo Co,2nd Plt,SSG Brennick,P71136,4380-01-740-3203,"Pump, fuel transfer",3,3,6430.0,2026-10-17,2026-12-11,None,,,
+SHR-0165,Bravo Co,Supply Sec,SGT Mabry,G33210,5802-01-607-8008,"Generator set, 3kW",6,5,12960.0,2026-07-12,2026-08-16,Open,2026-09-01,,FLIPL
+SHR-0166,FSC,Recovery,SSG Ostrander,G33210,6690-01-969-7103,"Generator set, 3kW",1,1,12960.0,2026-10-07,2026-11-14,None,,,
+SHR-0167,Bravo Co,1st Plt,SGT Quillen,M18802,5701-01-828-8652,"Multimeter, digital",1,1,415.0,2026-11-29,2026-11-27,None,,,
+SHR-0168,FSC,Shop Office,SSG Brennick,Z01234,3924-01-509-9793,"Radio set, manpack",1,1,18450.0,2026-09-06,2026-09-15,Closed,2026-10-14,2026-10-19,Lateral transfer
+SHR-0169,FSC,Recovery,SSG Ostrander,N04567,5486-01-472-5551,Night vision device,1,1,4210.0,2026-08-30,2026-11-17,None,,,
+SHR-0170,Charlie Co,Water Plt,SSG Cordell,G33210,3066-01-217-9752,"Generator set, 3kW",3,3,12960.0,2026-06-11,2026-12-02,Closed,2026-03-31,2026-04-30,Search / found
+SHR-0171,Bravo Co,Supply Sec,SGT Mabry,H40021,2549-01-146-3051,"Heater, space, multifuel",1,1,1875.0,2026-10-22,2026-12-01,None,,,
+SHR-0172,Alpha Co,2nd Plt,SSG Ostrander,K90015,5196-01-343-2493,"Tent, expandable shelter",6,6,7825.0,2026-11-08,2026-12-11,None,,,
+SHR-0173,FSC,Tool Room,1LT Sabine,G33210,4815-01-825-1000,"Generator set, 3kW",2,2,12960.0,2026-03-03,2026-10-06,None,,,
+SHR-0174,HHC,S6 Commo,1LT Sabine,M18802,3701-01-550-9692,"Multimeter, digital",2,2,415.0,2026-11-25,2026-11-17,None,,,
+SHR-0175,Bravo Co,Supply Sec,SGT Mabry,M18802,5547-01-299-2605,"Multimeter, digital",2,2,415.0,2026-10-03,2026-10-28,None,,,
+SHR-0176,Charlie Co,Fuel Plt,1LT Sabine,H40021,6677-01-782-3664,"Heater, space, multifuel",1,0,1875.0,2026-10-23,2026-11-18,Open,2026-10-12,,Lateral transfer
+SHR-0177,Charlie Co,Water Plt,SSG Cordell,K90015,4074-01-793-1950,"Tent, expandable shelter",3,3,7825.0,2026-10-26,2026-11-16,None,,,
+SHR-0178,HHC,S3 Ops,SSG Pruett,H40021,4367-01-148-6383,"Heater, space, multifuel",3,3,1875.0,2026-08-03,2026-11-20,None,,,
+SHR-0179,FSC,Shop Office,SSG Brennick,T12890,5271-01-516-2935,"Tool kit, general mechanic",4,4,3875.0,2026-08-05,2026-09-11,None,,,
+SHR-0180,FSC,Shop Office,SSG Brennick,K90015,3451-01-142-3123,"Tent, expandable shelter",3,3,7825.0,2026-11-15,2026-12-13,None,,,
+SHR-0181,Charlie Co,Fuel Plt,1LT Sabine,T12890,3376-01-581-2640,"Tool kit, general mechanic",2,2,3875.0,2026-07-25,2026-12-09,None,,,
+SHR-0182,Alpha Co,Maint Sec,SFC Tallis,G33210,6753-01-221-2293,"Generator set, 3kW",8,8,12960.0,2026-09-14,2026-12-05,None,,,
+SHR-0183,Charlie Co,Fuel Plt,1LT Sabine,Z01234,5497-01-327-7717,"Radio set, manpack",2,2,18450.0,2026-06-21,2026-11-16,Closed,2026-07-28,2026-08-09,Lateral transfer
+SHR-0184,Bravo Co,Supply Sec,SGT Mabry,T12890,3391-01-954-3179,"Tool kit, general mechanic",1,0,3875.0,2026-06-03,2026-11-26,Open,2026-11-27,,FLIPL
+SHR-0185,FSC,Shop Office,SSG Brennick,G33210,2284-01-893-4548,"Generator set, 3kW",2,2,12960.0,2026-08-04,2026-11-19,None,,,
+SHR-0186,HHC,S3 Ops,SSG Pruett,K90015,2342-01-927-9085,"Tent, expandable shelter",1,1,7825.0,2026-07-30,2026-11-25,None,,,
+SHR-0187,Charlie Co,Maint Sec,SFC Vantreese,P71136,5506-01-567-9714,"Pump, fuel transfer",3,3,6430.0,2026-10-08,2026-08-23,None,,,
+SHR-0188,HHC,S3 Ops,SSG Pruett,H40021,1744-01-151-9074,"Heater, space, multifuel",3,3,1875.0,2026-12-07,2026-11-18,None,,,
+SHR-0189,Alpha Co,2nd Plt,SSG Ostrander,N04567,4815-01-322-6265,Night vision device,1,1,4210.0,2026-12-05,2026-11-24,None,,,
+SHR-0190,FSC,Tool Room,1LT Sabine,K90015,1499-01-421-7399,"Tent, expandable shelter",4,4,7825.0,2026-11-20,2026-11-25,None,,,
+SHR-0191,Bravo Co,Supply Sec,SGT Mabry,N04567,2059-01-595-2035,Night vision device,2,2,4210.0,2026-10-22,2026-11-16,None,,,
+SHR-0192,Bravo Co,1st Plt,SGT Quillen,G33210,4653-01-647-2450,"Generator set, 3kW",8,7,12960.0,2026-06-12,2026-11-25,Open,2026-10-10,,FLIPL
+SHR-0193,Charlie Co,Maint Sec,SFC Vantreese,H40021,3214-01-814-5409,"Heater, space, multifuel",8,8,1875.0,2026-09-28,2026-09-04,None,,,
+SHR-0194,Alpha Co,Maint Sec,SFC Tallis,Z01234,1282-01-416-6820,"Radio set, manpack",1,1,18450.0,2026-06-29,2026-11-16,None,,,
+SHR-0195,FSC,Tool Room,1LT Sabine,H40021,3783-01-245-5131,"Heater, space, multifuel",8,8,1875.0,2026-08-24,2026-08-26,None,,,
+SHR-0196,Alpha Co,2nd Plt,SSG Ostrander,H40021,1752-01-478-3297,"Heater, space, multifuel",2,2,1875.0,2026-11-28,2026-11-15,None,,,
+SHR-0197,FSC,Tool Room,1LT Sabine,Z01234,1622-01-643-5984,"Radio set, manpack",3,3,18450.0,2026-07-16,2026-12-07,None,,,
+SHR-0198,FSC,Tool Room,1LT Sabine,P71136,6949-01-556-9771,"Pump, fuel transfer",1,1,6430.0,2026-03-30,2026-11-26,None,,,
+SHR-0199,FSC,Tool Room,1LT Sabine,M18802,6251-01-130-6912,"Multimeter, digital",1,0,415.0,2026-10-16,2026-12-10,Open,2026-07-19,,Requisition
+SHR-0200,Alpha Co,1st Plt,1LT Sabine,S29907,4831-01-366-8532,"Shop set, small arms",6,6,9240.0,2026-06-21,2026-11-20,None,,,
+SHR-0201,Bravo Co,1st Plt,SGT Quillen,N04567,4544-01-717-7065,Night vision device,6,6,4210.0,2026-10-08,2026-12-03,None,,,
+SHR-0202,Charlie Co,Water Plt,SSG Cordell,S29907,3777-01-148-4263,"Shop set, small arms",1,1,9240.0,2026-06-26,2026-11-19,None,,,
+SHR-0203,Charlie Co,Maint Sec,SFC Vantreese,T12890,1709-01-464-7795,"Tool kit, general mechanic",2,1,3875.0,2026-11-02,2026-12-09,Open,2026-10-24,,FLIPL
+SHR-0204,Charlie Co,Maint Sec,SFC Vantreese,B44620,5188-01-149-7886,"Binocular, modular",3,3,1540.0,2026-05-28,2026-09-05,None,,,
+SHR-0205,Charlie Co,Water Plt,SSG Cordell,G33210,2261-01-399-7280,"Generator set, 3kW",4,4,12960.0,2026-07-01,2026-11-15,None,,,
+SHR-0206,Bravo Co,Supply Sec,SGT Mabry,T12890,6054-01-788-8221,"Tool kit, general mechanic",2,2,3875.0,2026-09-23,2026-11-17,Closed,2026-03-02,2026-03-29,Lateral transfer
+SHR-0207,Charlie Co,Maint Sec,SFC Vantreese,B44620,3836-01-991-3513,"Binocular, modular",6,6,1540.0,2026-11-10,2026-11-28,None,,,
+SHR-0208,HHC,S6 Commo,1LT Sabine,G33210,5995-01-370-6768,"Generator set, 3kW",3,3,12960.0,2026-10-18,2026-11-22,None,,,
+SHR-0209,HHC,S3 Ops,SSG Pruett,H40021,1571-01-922-6364,"Heater, space, multifuel",4,4,1875.0,2026-11-01,2026-11-20,None,,,
+SHR-0210,Charlie Co,Water Plt,SSG Cordell,Z01234,4811-01-737-2055,"Radio set, manpack",3,1,18450.0,2026-10-01,2026-11-16,Open,2026-09-25,,Search / found
+SHR-0211,HHC,S1 Admin,CPT Halvard,S29907,4883-01-334-9559,"Shop set, small arms",1,0,9240.0,2026-09-21,2026-11-14,Open,2026-10-29,,Requisition
+SHR-0212,FSC,Shop Office,SSG Brennick,M18802,5824-01-787-9930,"Multimeter, digital",3,3,415.0,2026-11-30,2026-10-30,None,,,
+SHR-0213,HHC,S1 Admin,CPT Halvard,Z01234,2773-01-196-1192,"Radio set, manpack",6,6,18450.0,2026-07-11,2026-12-09,None,,,
+SHR-0214,Bravo Co,1st Plt,SGT Quillen,G33210,2864-01-365-5122,"Generator set, 3kW",1,1,12960.0,2026-08-10,2026-11-19,None,,,
+SHR-0215,Alpha Co,1st Plt,1LT Sabine,K90015,5402-01-338-6853,"Tent, expandable shelter",1,1,7825.0,2026-08-21,2026-12-07,None,,,
+SHR-0216,Charlie Co,Fuel Plt,1LT Sabine,C27718,3773-01-319-5823,"Computer, laptop ruggedized",6,6,3190.0,2026-08-04,2026-11-21,None,,,
+SHR-0217,HHC,S3 Ops,SSG Pruett,W60941,6641-01-990-9086,"Water can rack, trailer",6,4,980.0,2026-07-23,2026-12-01,Open,2026-10-17,,Lateral transfer
+SHR-0218,FSC,Shop Office,SSG Brennick,G33210,3208-01-490-6021,"Generator set, 3kW",3,3,12960.0,2026-12-05,2026-11-19,None,,,
+SHR-0219,Alpha Co,2nd Plt,SSG Ostrander,Z01234,3309-01-357-2379,"Radio set, manpack",4,2,18450.0,2026-08-05,2026-09-21,Open,2026-11-18,,Search / found
+SHR-0220,HHC,S1 Admin,CPT Halvard,P71136,4780-01-800-8316,"Pump, fuel transfer",1,1,6430.0,2026-07-26,2026-12-02,None,,,
+SHR-0221,Bravo Co,2nd Plt,SSG Brennick,C27718,5082-01-517-2128,"Computer, laptop ruggedized",3,3,3190.0,2026-09-16,2026-09-13,None,,,
+SHR-0222,FSC,Shop Office,SSG Brennick,Z01234,2698-01-533-7092,"Radio set, manpack",2,2,18450.0,2026-10-11,2026-11-28,None,,,
+SHR-0223,Charlie Co,Water Plt,SSG Cordell,K90015,1143-01-986-2769,"Tent, expandable shelter",6,5,7825.0,2026-06-24,2026-11-16,Open,2026-12-10,,Requisition
+SHR-0224,Alpha Co,Maint Sec,SFC Tallis,S29907,6264-01-150-3276,"Shop set, small arms",2,2,9240.0,2026-07-10,2026-11-26,None,,,
+SHR-0225,FSC,Shop Office,SSG Brennick,S29907,3861-01-589-2783,"Shop set, small arms",2,2,9240.0,2026-11-19,2026-12-06,None,,,
+SHR-0226,FSC,Recovery,SSG Ostrander,B44620,4146-01-927-4988,"Binocular, modular",8,8,1540.0,2026-05-28,2026-11-16,None,,,
+SHR-0227,Charlie Co,Maint Sec,SFC Vantreese,R31187,6419-01-139-7266,"Range finder, laser",4,2,8760.0,2026-05-30,2026-08-29,Open,2026-11-18,,FLIPL
+SHR-0228,HHC,S3 Ops,SSG Pruett,T12890,5223-01-965-2342,"Tool kit, general mechanic",8,8,3875.0,2026-11-01,2026-12-11,None,,,
+SHR-0229,Charlie Co,Water Plt,SSG Cordell,N04567,2382-01-335-9808,Night vision device,1,1,4210.0,2026-12-07,2026-11-26,None,,,
+SHR-0230,HHC,S1 Admin,CPT Halvard,L55803,6260-01-930-8681,"Light set, area",1,1,2260.0,2026-07-04,2026-11-24,None,,,
+SHR-0231,Alpha Co,1st Plt,1LT Sabine,M18802,3670-01-993-4752,"Multimeter, digital",1,1,415.0,2026-09-29,2026-12-05,None,,,
+SHR-0232,Bravo Co,2nd Plt,SSG Brennick,B44620,3937-01-462-8963,"Binocular, modular",1,1,1540.0,2026-09-02,2026-11-14,None,,,
+SHR-0233,HHC,S1 Admin,CPT Halvard,S29907,4890-01-754-7664,"Shop set, small arms",1,1,9240.0,2026-12-09,2026-11-29,None,,,
+SHR-0234,FSC,Shop Office,SSG Brennick,T12890,3623-01-954-7451,"Tool kit, general mechanic",2,0,3875.0,2026-06-02,2026-11-25,Open,2026-08-14,,Requisition
+SHR-0235,Bravo Co,Supply Sec,SGT Mabry,K90015,2179-01-700-1695,"Tent, expandable shelter",8,8,7825.0,2026-11-12,2026-11-20,None,,,
+SHR-0236,Alpha Co,2nd Plt,SSG Ostrander,R31187,1623-01-715-1093,"Range finder, laser",2,2,8760.0,2026-09-21,2026-09-21,None,,,
+SHR-0237,Alpha Co,Maint Sec,SFC Tallis,B44620,1298-01-895-6875,"Binocular, modular",6,6,1540.0,2026-07-12,2026-09-21,None,,,
+SHR-0238,Bravo Co,Supply Sec,SGT Mabry,B44620,5235-01-227-6823,"Binocular, modular",1,1,1540.0,2026-12-05,2026-09-22,None,,,
+SHR-0239,FSC,Shop Office,SSG Brennick,S29907,2875-01-780-1810,"Shop set, small arms",6,6,9240.0,2026-06-23,2026-08-24,None,,,
+SHR-0240,Charlie Co,Water Plt,SSG Cordell,L55803,5444-01-165-2052,"Light set, area",2,0,2260.0,2026-09-09,2026-11-23,Open,2026-07-10,,Requisition

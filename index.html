@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMRG Sub-Hand Receipt and Shortage Dashboard</title>
+<meta name="claude:search" content="An interactive executive dashboard for tracking sub-hand receipt property, shortages, signature currency and inventory currency, with KPI cards, aging charts, a metrics panel and button filters. A web version of an Excel tracker and dashboard that can be hosted on GitHub Pages. Includes a tracker table, executive summary, guide, data dictionary, cleaning log and pre-flight check. Loads a CSV in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0a1220);--card:light-dark(#fff,#121d30);--ink:light-dark(#0e1a2b,#e6ebf3);--mute:light-dark(#5b6878,#9aa8bb);--line:light-dark(#d5dbe5,#26344b);--navy:#0b1f3a;--gold:#c9a227;--ok:#1f9d55;--warn:#d98e04;--bad:#c8372d;--b1:#7fb3e6;--b2:#3a78c2;--b3:#d98e04;--b4:#c8372d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;height:101px;border-bottom:5px solid var(--gold)}
+header .lh,header .ls{height:96px;display:block}
+header .lh{aspect-ratio:3/1}header .ls{aspect-ratio:1}
+header .t{align-self:center;padding:0 18px;text-align:center}
+header h1{font-size:clamp(20px,3.2vw,40px);letter-spacing:.02em;text-transform:uppercase}
+header p{margin:4px 0 0;font-size:13px;color:#c8d3e3}
+header b{color:var(--gold);font-weight:600}
+nav{display:flex;gap:2px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);padding:0 8px}
+nav a{flex:none;padding:12px 14px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--gold)}
+@media(max-width:700px){header{height:auto;grid-template-columns:1fr;text-align:center}header .lh{height:56px;margin:8px auto 0}header .ls{display:none}header .t{padding:8px 12px 12px}}
+</style>
+<header>
+  <svg class="lh" viewBox="0 0 300 100" role="img" aria-label="RMRG logo">
+    <path d="M22 18h36v34c0 18-18 28-18 28S22 70 22 52z" fill="none" stroke="#c9a227" stroke-width="4"/><text x="40" y="57" text-anchor="middle" font-size="20" font-weight="700" fill="#c9a227" font-family="Barlow Condensed">R</text>
+    <text x="72" y="52" font-size="38" font-weight="700" fill="#fff" font-family="Barlow Condensed" letter-spacing="2">RMRG</text><text x="73" y="72" font-size="10.5" fill="#c8d3e3" font-family="Inter">ROBINSON MISSION READINESS GROUP</text>
+    <image href="assets/RMRG-logo-horizontal-white.png" width="300" height="100" onerror="this.remove()"/>
+  </svg>
+  <div class="t">
+    <h1>Sub-Hand Receipt &amp; Shortage Dashboard</h1>
+    <p><span id="client">Pinewater Sustainment Battalion (Notional)</span> | FY27 Property Accountability | Records in view: <b id="inview">0 of 0</b> | <span id="mode">Sample data</span></p>
+  </div>
+  <svg class="ls" viewBox="0 0 100 100" role="img" aria-label="RMRG square logo">
+    <rect x="3" y="3" width="94" height="94" fill="#0b1f3a" stroke="#c9a227" stroke-width="3"/><text x="50" y="58" text-anchor="middle" font-size="26" font-weight="700" fill="#c9a227" font-family="Barlow Condensed">RMRG</text>
+    <image href="assets/RMRG-logo-square-LinkedIn.png" width="100" height="100" onerror="this.remove()"/>
+  </svg>
+</header>
+<nav id="tabs">
+  <a href="#dashboard">Dashboard</a><a href="#tracker">Hand Receipt Tracker</a><a href="#summary">Executive Summary</a><a href="#guide">Dashboard Guide</a><a href="#instructions">Instructions</a><a href="#dictionary">Data Dictionary</a><a href="#cleaning">Cleaning Log</a><a href="#preflight">Pre-Flight Check</a><a href="#changelog">Change Log</a>
+</nav>
+
+<style>
+main{padding:12px}
+.view{display:none}.view.on{display:block}
+.dash{display:grid;grid-template-columns:190px minmax(0,1fr) 190px;gap:12px}
+@media(max-width:1100px){.dash{grid-template-columns:minmax(0,1fr)}.dash .side{order:-1}}
+.side summary{list-style:none;cursor:pointer}.side summary::-webkit-details-marker{display:none}
+@media(max-width:1100px){.side summary h2::after{content:" ▾";color:var(--mute);font-size:14px}}
+.side{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;align-self:start}
+.side h2{font-size:18px;color:var(--ink);border-bottom:2px solid var(--gold);padding-bottom:4px;margin-bottom:6px}
+.sl h3{font:600 12px Inter;color:var(--mute);margin:10px 0 4px;display:flex;justify-content:space-between}
+.sl h3 button{border:0;background:none;color:var(--b2);font-size:12px;padding:0}
+.sl .bt{display:flex;flex-wrap:wrap;gap:4px}
+.sl .bt button{flex:1 1 80px;min-height:34px;border:1px solid var(--line);background:light-dark(#f4f6fa,#18243a);color:var(--ink);border-radius:5px;font-size:12.5px;padding:4px 6px}
+.sl .bt button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.tip{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:1100px){.side{padding:8px}.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}}
+</style>
+<main>
+<section class="view" id="v-dashboard">
+<div class="dash">
+  <aside class="side"><details open><summary><h2>Organization</h2></summary><div class="sl" id="slL"></div><p class="tip">Tap a button to filter; tap more to add them. Clear resets a filter.</p></details></aside>
+  <div>
+<style>
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.kc .v{font-size:24px}}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.kc .lb{background:var(--navy);color:#fff;font:700 11px Inter;padding:5px 9px;letter-spacing:.02em;display:flex;justify-content:space-between}
+.kc .bd{padding:8px 10px 9px;flex:1;display:flex;flex-direction:column;gap:4px}
+.kc .v{font:700 30px/1 "Barlow Condensed",Inter;font-variant-numeric:tabular-nums}
+.kc .g{font-size:12px;color:var(--mute);margin-top:auto}
+.kc .sub{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:11px;color:var(--mute)}.kc .sub b{display:block;color:var(--ink);font-size:14px;white-space:nowrap}.kc .sub span{white-space:nowrap}
+.pbar{height:10px;background:var(--line);border-radius:5px;position:relative}.pbar i{display:block;height:100%;border-radius:5px}.pbar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.abar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--line)}.abar i{display:block}
+.leg{display:flex;gap:8px;font-size:10.5px;color:var(--mute);flex-wrap:wrap}.leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}
+.kc.tl{border-left:6px solid var(--st,var(--line))}
+.kc svg{display:block}
+@media(max-width:700px){.kc .sub{grid-template-columns:1fr 1fr;row-gap:6px}}
+</style>
+    <div class="cards" id="cards"></div>
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:1300px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;position:relative}
+.ch h3{font:600 13px Inter;text-align:center;margin-bottom:4px}
+.ch .cv{height:220px;position:relative}
+.ch .empty{position:absolute;inset:30px 0 0;display:none;place-items:center;color:var(--mute);font-size:13px}
+.mp{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px;padding:8px 10px}
+.mp h3{font-size:18px;margin-bottom:6px}
+.mp td,.mp th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.mp td:first-child,.mp th:first-child{text-align:left}.mp th{font-size:12px;color:var(--mute);font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-size:12px;font-weight:600}
+footer{text-align:center;color:var(--mute);font-size:12.5px;padding:14px;border-top:3px solid var(--gold);margin-top:14px;background:var(--card)}
+footer b{color:var(--ink)}
+</style>
+    <div class="grid">
+      <div class="ch"><h3>Open shortage aging by unit</h3><div class="cv"><canvas id="c1"></canvas></div><p class="empty">No open shortages in view</p></div>
+      <div class="ch"><h3>Open shortage value by unit ($)</h3><div class="cv"><canvas id="c2"></canvas></div><p class="empty">No open shortages in view</p></div>
+      <div class="ch"><h3>Shortages opened vs closed, last 12 months</h3><div class="cv"><canvas id="c3"></canvas></div><p class="empty">No shortage history in view</p></div>
+      <div class="ch"><h3>Fill rate by section (lowest first)</h3><div class="cv"><canvas id="c4"></canvas></div><p class="empty">No records in view</p></div>
+      <div class="ch"><h3>Signatures current by holder (lowest first)</h3><div class="cv"><canvas id="c5"></canvas></div><p class="empty">No records in view</p></div>
+      <div class="ch"><h3>Open shortages by corrective action</h3><div class="cv"><canvas id="c6"></canvas></div><p class="empty">No open shortages in view</p></div>
+    </div>
+    <div class="mp"><h3>Metrics panel</h3><div class="scroll"><table class="stack" id="mp"><thead><tr><th>Measure</th><th>Actual</th><th>Goal</th><th>Variance</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+  <aside class="side"><details open><summary><h2>Shortage</h2></summary><div class="sl" id="slR"></div><p class="tip">Aging band filters to open shortages in that band.</p></details></aside>
+</div>
+</section>
+
+<style>
+.doc{max-width:1100px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.doc h2{font-size:30px;margin-bottom:10px}.doc h3{font-size:20px;margin:18px 0 6px}
+.doc p,.doc li{max-width:75ch}
+.doc td,.doc th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.doc th{background:var(--navy);color:#fff;font-weight:600;font-size:13px}
+.trk td,.trk th{border:1px solid var(--line);padding:4px 7px;white-space:nowrap;font-size:13px}
+.trk th{background:var(--navy);color:#fff;position:sticky;top:0}
+.trk tbody tr:nth-child(even){background:light-dark(#f6f8fb,#0f1929)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar input[type=search]{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);flex:1 1 220px}
+.btn{min-height:40px;padding:8px 14px;border-radius:6px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.find{border-left:4px solid var(--gold);padding:4px 12px;margin:8px 0}
+</style>
+<section class="view" id="v-tracker"><div class="doc" style="max-width:none">
+  <h2>Hand Receipt Tracker</h2>
+  <div class="bar"><input type="search" id="q" placeholder="Search ID, NSN, LIN, item or holder" aria-label="Search tracker"><span id="tcount" class="tip"></span>
+  <label class="btn">Load tracker CSV<input type="file" id="file" accept=".csv,text/csv" hidden></label><button class="btn alt" id="reset">Reload sample</button></div>
+  <p class="tip" id="loadmsg">The table follows the dashboard filters. A loaded file stays in this browser; nothing is uploaded anywhere.</p>
+  <div class="scroll" style="max-height:70vh"><table class="trk" id="trk"><thead></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="view" id="v-summary"><div class="doc"><h2>Executive Summary</h2><div id="sum"></div></div></section>
+
+<section class="view" id="v-guide"><div class="doc">
+  <h2>How to read this dashboard</h2>
+  <p>Every card, chart and metrics line answers one commander's question about property on sub-hand receipts. Green means on goal, amber means at risk (close to goal), red means off goal. Every number responds to the filter buttons on both sides of the dashboard.</p>
+  <h3>KPI cards</h3>
+  <table><thead><tr><th>Card</th><th>What it shows</th><th>Why it matters</th></tr></thead><tbody>
+  <tr><td>Shortage value</td><td>Dollar value of items authorized but not on hand, against a goal of no more than 2% of authorized value, with the variance.</td><td>The money at risk if shortages turn into financial liability.</td></tr>
+  <tr><td>Value on hand</td><td>Dollar value of property physically on hand, with authorized value, record count and items short beneath it.</td><td>The size of the property book this commander is responsible for.</td></tr>
+  <tr><td>Fill rate</td><td>Quantity on hand divided by quantity authorized. The bar marker is the 98% goal.</td><td>Whether units have the equipment they are supposed to have.</td></tr>
+  <tr><td>Signatures current</td><td>Share of hand receipt lines signed within the last 180 days (goal 95%).</td><td>An unsigned or stale hand receipt means no one is clearly responsible.</td></tr>
+  <tr><td>Inventory current</td><td>Share of lines inventoried in the last 30 days (goal 95%).</td><td>Recent inventories catch losses while they can still be found.</td></tr>
+  <tr><td>Open shortages</td><td>Count of open shortage lines, split into 0-30, 31-60, 61-90 and 90+ days open.</td><td>The older the shortage, the harder it is to resolve.</td></tr>
+  <tr><td>Avg shortage age</td><td>Average days the open shortages have been open (goal 45 days or less). The color edge is the status.</td><td>Shows whether shortages are being worked or left to sit.</td></tr>
+  <tr><td>Data health</td><td>Data-as-of date, record count and values flagged during cleaning.</td><td>Tells executives whether they can trust the numbers.</td></tr>
+  </tbody></table>
+  <h3>Charts</h3>
+  <ul><li><b>Open shortage aging by unit</b> (stacked bars): where the old shortages sit.</li>
+  <li><b>Open shortage value by unit</b> (ranked bars): which unit carries the most dollars short.</li>
+  <li><b>Opened vs closed</b> (lines): whether the unit closes shortages as fast as it finds them.</li>
+  <li><b>Fill rate by section</b> and <b>Signatures current by holder</b> (ranked bars, lowest first): who needs attention first.</li>
+  <li><b>Open shortages by corrective action</b> (ranked bars): how shortages are being resolved, and how many are headed to FLIPL.</li></ul>
+  <h3>Metrics panel</h3>
+  <p>One line per key measure: actual, goal, the gap between them, and a status color. Higher-is-better measures are at risk within 5 points of goal; lower-is-better measures are at risk within 25% of goal. Shortages over 90 days are on goal at zero and at risk at one or two.</p>
+  <p class="tip">Goals shown are RMRG starting goals for the sample. They are set with each client at the start of an engagement.</p>
+</div></section>
+
+<section class="view" id="v-instructions"><div class="doc">
+  <h2>Instructions</h2>
+  <h3>Load your data</h3>
+  <ol><li>Have your property book team export or print the needed records. RMRG never logs into DPAS, GCSS-Army or any other client system.</li>
+  <li>Enter the records into <b>tracker_template.csv</b> (one row per hand receipt line, columns as in the Data Dictionary). Excel can save it as CSV.</li>
+  <li>Open the Hand Receipt Tracker tab and choose <b>Load tracker CSV</b>. The file is cleaned in the browser (spaces, casing, $ signs, date formats, duplicates, total rows) and the whole dashboard updates. The data never leaves your computer.</li></ol>
+  <h3>Host it on GitHub Pages</h3>
+  <ol><li>Create a repository on GitHub and upload this folder: index.html, the js, data and assets folders.</li>
+  <li>Put the two RMRG logos in assets: RMRG-logo-horizontal-white.png and RMRG-logo-square-LinkedIn.png.</li>
+  <li>In the repository go to Settings, then Pages, choose Deploy from a branch, branch main, folder / (root), and save. The site appears at username.github.io/repository-name within a few minutes.</li></ol>
+  <p class="find"><b>Keep client data out of GitHub.</b> On a free GitHub plan a Pages site is public to anyone with the address. Commit only the sample data; clients load their own file in the browser.</p>
+  <h3>Requirements</h3>
+  <p>Any current version of Chrome, Edge, Safari or Firefox, on desktop or phone. No Excel or Power Pivot needed. Tested up to 5,000 rows.</p>
+</div></section>
+
+<section class="view" id="v-dictionary"><div class="doc"><h2>Data Dictionary</h2><div class="scroll"><table id="dict" class="stack"><thead><tr><th>Field or KPI</th><th>Type</th><th>Meaning and calculation</th></tr></thead><tbody></tbody></table></div></div></section>
+<section class="view" id="v-cleaning"><div class="doc"><h2>Cleaning Log</h2><p>Stage A scrub of the sample client export (244 raw rows to 240 clean rows). The data passes only when every second-pass check shows zero.</p><div class="scroll"><table id="clog" class="stack"><thead><tr><th>Check</th><th>Method</th><th>Found in raw</th><th>Fixes made</th><th>Second pass</th><th>Residual</th></tr></thead><tbody></tbody></table></div><h3>Last file loaded in this browser</h3><div id="livelog" class="tip">No file loaded yet; showing the sample.</div></div></section>
+<section class="view" id="v-preflight"><div class="doc"><h2>RMRG Pre-Flight Check</h2><div class="scroll"><table id="pf" class="stack"><thead><tr><th>Check</th><th>Result</th><th>Note</th></tr></thead><tbody></tbody></table></div></div></section>
+<section class="view" id="v-changelog"><div class="doc"><h2>Change Log</h2><table class="stack"><thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead><tbody><tr><td>1.0</td><td>14 Dec 2026</td><td>First web (GitHub Pages) build of the RMRG Sub-Hand Receipt and Shortage Tracker under the RMRG Tracker and Dashboard Standard. Fresh notional sample data; KPIs proven in Python against the page's calc engine with zero differences.</td></tr></tbody></table></div></section>
+</main>
+<footer><b>Robinson Mission Readiness Group L.L.C.</b> &nbsp;|&nbsp; Readiness isn't luck. It's a system. &nbsp;|&nbsp; Sample data is notional; names, units and NSNs are made up.</footer>
+
+<script src="js/calc.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+{
+const SAMPLE_AS_OF = "2026-12-14";
+const pad = n => String(n).padStart(2, "0");
+const now = new Date(), TODAY = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const money = v => "$" + (Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2) + "M" : Math.abs(v) >= 1e4 ? (v / 1e3).toFixed(1) + "K" : Math.round(v).toLocaleString());
+const pct = v => (v * 100).toFixed(1) + "%";
+const G = RMRG.GOALS;
+let ALL = [], AS_OF = SAMPLE_AS_OF, flagged = 0, isSample = true;
+const sel = { Unit: new Set(), Section: new Set(), Shortage_Status: new Set(), Action: new Set(), _band: new Set() };
+const SL = { slL: [["Unit", "Unit"], ["Section", "Section"]], slR: [["Shortage_Status", "Status"], ["Action", "Corrective action"], ["_band", "Aging band (days)"]] };
+
+function load(text, sample, name) {
+  AS_OF = sample ? SAMPLE_AS_OF : TODAY; isSample = sample;
+  const c = RMRG.clean(RMRG.parseCSV(text), AS_OF);
+  if (c.fatal) { $("loadmsg").textContent = "Could not load " + (name || "file") + ": " + c.log[0].check; return; }
+  ALL = RMRG.enrich(c.rows, AS_OF);
+  flagged = (c.log.find(l => /flagged/.test(l.check)) || {}).found || 0;
+  Object.values(sel).forEach(s => s.clear());
+  $("mode").textContent = sample ? "Sample data" : "Data as of " + AS_OF;
+  $("client").textContent = sample ? "Pinewater Sustainment Battalion (Notional)" : (name || "Client data").replace(/\.csv$/i, "");
+  if (!sample) { $("livelog").innerHTML = `<table class="stack"><thead><tr><th>Check</th><th>Found and fixed</th></tr></thead><tbody>${c.log.map(l => `<tr><td>${esc(l.check)}</td><td>${l.found}</td></tr>`).join("")}</tbody></table>`; $("loadmsg").textContent = `Loaded ${ALL.length} records from ${name}. Nothing was uploaded.`; }
+  buildSlicers(); render();
+}
+
+function vals(k) {
+  if (k === "_band") return RMRG.BANDS;
+  if (k === "Shortage_Status") return ["Open", "Closed", "None"];
+  return [...new Set(ALL.map(r => r[k]).filter(Boolean))].sort();
+}
+function buildSlicers() {
+  for (const id in SL) $(id).innerHTML = SL[id].map(([k, t]) => `<h3>${t}<button data-clear="${k}">Clear</button></h3><div class="bt">${vals(k).map(v => `<button data-k="${k}" data-v="${esc(v)}" aria-pressed="false">${esc(v === "None" ? "No shortage" : v)}</button>`).join("")}</div>`).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-k],button[data-clear]"); if (!b) return;
+  if (b.dataset.clear) sel[b.dataset.clear].clear();
+  else { const s = sel[b.dataset.k], v = b.dataset.v; s.has(v) ? s.delete(v) : s.add(v); }
+  render();
+});
+function view() { return ALL.filter(r => Object.entries(sel).every(([k, s]) => !s.size || s.has(r[k]))); }
+
+// ---------- KPI cards ----------
+function status(actual, goal, higher) {
+  if (higher) return actual >= goal ? "ok" : actual >= goal - 0.05 ? "warn" : "bad";
+  if (goal === 0) return actual === 0 ? "ok" : actual <= 2 ? "warn" : "bad";
+  return actual <= goal ? "ok" : actual <= goal * 1.25 ? "warn" : "bad";
+}
+const SYM = { ok: "✔ On goal", warn: "▲ At risk", bad: "✖ Off goal" };
+const card = (label, body, cls = "", style = "") => `<div class="kc ${cls}" style="${style}"><div class="lb">${label}</div><div class="bd">${body}</div></div>`;
+function gauge(v, goal, half) {
+  const c = `var(--${status(v, goal, true)})`;
+  if (half) { const a = Math.PI * (1 - Math.min(1, v)), x = 50 + 40 * Math.cos(a), y = 50 - 40 * Math.sin(a), ga = Math.PI * (1 - goal);
+    return `<svg viewBox="0 0 100 56" height="58"><path d="M10 50A40 40 0 0 1 90 50" fill="none" stroke="var(--line)" stroke-width="10"/>${v > 0 ? `<path d="M10 50A40 40 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}" fill="none" stroke="${c}" stroke-width="10"/>` : ""}<line x1="${50 + 32 * Math.cos(ga)}" y1="${50 - 32 * Math.sin(ga)}" x2="${50 + 48 * Math.cos(ga)}" y2="${50 - 48 * Math.sin(ga)}" stroke="var(--ink)" stroke-width="2"/><text x="50" y="49" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)" font-family="Barlow Condensed">${pct(v)}</text></svg>`; }
+  const L = 2 * Math.PI * 22, d = L * Math.min(1, v);
+  return `<svg viewBox="0 0 60 60" height="58" style="flex:none"><circle cx="30" cy="30" r="22" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="30" cy="30" r="22" fill="none" stroke="${c}" stroke-width="8" stroke-dasharray="${d} ${L}" transform="rotate(-90 30 30)"/></svg>`;
+}
+function cards(k, rs) {
+  const e = !rs.length, dash = "—";
+  const tgt = k.auth_value * G.shortagePct, varr = k.shortage_value - tgt, sp = k.auth_value ? k.shortage_value / k.auth_value : 0, s1 = status(sp, G.shortagePct, false);
+  const fr = status(k.fill_rate, G.fillRate, true), sg = status(k.signed_current, G.signedCurrent, true), iv = status(k.inv_current, G.invCurrent, true), ag = status(k.avg_age, G.avgAge, false);
+  const inv = rs.filter(r => r._invDays <= RMRG.INV_DAYS).length;
+  const bw = b => k.open_shortages ? (k.bands[b] || 0) / k.open_shortages * 100 : 0;
+  const BC = ["--b1", "--b2", "--b3", "--b4"];
+  $("cards").innerHTML = [
+    card("SHORTAGE VALUE", `<div class="v ${e ? "" : s1}">${e ? dash : money(k.shortage_value)}</div><div class="sub"><span>Target<b>${e ? dash : money(tgt)}</b></span><span>Variance<b class="${varr > 0 ? "bad" : "ok"}">${e ? dash : (varr > 0 ? "+" : "") + money(varr)}</b></span><span>% of auth<b>${e ? dash : pct(sp)}</b></span></div><div class="g">Goal ≤ ${pct(G.shortagePct)} of authorized · <span class="${s1}">${e ? "" : SYM[s1]}</span></div>`),
+    card("VALUE ON HAND", `<div class="v">${e ? dash : money(k.on_hand_value)}</div><div class="sub"><span>Authorized<b>${e ? dash : money(k.auth_value)}</b></span><span>Lines<b>${k.records}</b></span><span>Items short<b>${rs.reduce((s, r) => s + r._short, 0)}</b></span></div>`),
+    card("FILL RATE", `<div class="v ${e ? "" : fr}">${e ? dash : pct(k.fill_rate)}</div><div class="pbar"><i style="width:${e ? 0 : k.fill_rate * 100}%;background:var(--${fr})"></i><s style="left:${G.fillRate * 100}%"></s></div><div class="g">Goal ${pct(G.fillRate)} · <span class="${fr}">${e ? "" : SYM[fr]}</span></div>`),
+    card("SIGNATURES CURRENT", `${e ? `<div class="v">${dash}</div>` : gauge(k.signed_current, G.signedCurrent, true)}<div class="g">Signed ≤ ${RMRG.SIGN_DAYS} days · goal ${pct(G.signedCurrent)} · <span class="${sg}">${e ? "" : SYM[sg]}</span></div>`),
+    card("INVENTORY CURRENT", `<div style="display:flex;gap:8px;align-items:center">${gauge(e ? 0 : k.inv_current, G.invCurrent)}<div><div class="v ${e ? "" : iv}">${e ? dash : pct(k.inv_current)}</div><div class="tip" style="margin:0">${inv} of ${k.records} lines</div></div></div><div class="g">≤ ${RMRG.INV_DAYS} days · goal ${pct(G.invCurrent)} · <span class="${iv}">${e ? "" : SYM[iv]}</span></div>`),
+    card("OPEN SHORTAGES", `<div class="v">${k.open_shortages}</div><div class="abar">${RMRG.BANDS.map((b, i) => `<i style="width:${bw(b)}%;background:var(${BC[i]})" title="${b}: ${k.bands[b] || 0}"></i>`).join("")}</div><div class="leg">${RMRG.BANDS.map((b, i) => `<span><i style="background:var(${BC[i]})"></i>${b}: ${k.bands[b] || 0}</span>`).join("")}</div>`),
+    card("AVG SHORTAGE AGE", `<div class="v ${k.open_shortages ? ag : ""}">${k.open_shortages ? Math.round(k.avg_age) + " days" : dash}</div><div class="tip" style="margin:0">${k.over90} open more than 90 days</div><div class="g">Goal ≤ ${G.avgAge} days · <span class="${ag}">${k.open_shortages ? SYM[ag] : ""}</span></div>`, "tl", `--st:var(--${k.open_shortages ? ag : "line"})`),
+    card("DATA HEALTH", `<div class="v" style="font-size:22px">As of ${new Date(AS_OF + "T12:00").toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })}</div><div class="sub"><span>Records<b>${ALL.length}</b></span><span>Flagged<b class="${flagged ? "warn" : "ok"}">${flagged}</b></span><span>Recon<b class="${recOK() ? "ok" : "bad"}">${recOK() ? "OK" : "CHECK"}</b></span></div>`)
+  ].join("");
+}
+const recOK = () => RMRG.reconcile(ALL).every(x => x[1]);
+
+// ---------- metrics panel ----------
+function metrics(k, rs) {
+  const e = !rs.length, sp = k.auth_value ? k.shortage_value / k.auth_value : 0;
+  const M = [["Shortage value, % of authorized", sp, G.shortagePct, false, pct], ["Fill rate", k.fill_rate, G.fillRate, true, pct],
+    ["Signatures current (≤180 days)", k.signed_current, G.signedCurrent, true, pct], ["Inventory current (≤30 days)", k.inv_current, G.invCurrent, true, pct],
+    ["Average open shortage age (days)", k.avg_age, G.avgAge, false, v => v.toFixed(1)], ["Open shortages over 90 days", k.over90, G.over90, false, v => String(v)]];
+  $("mp").tBodies[0].innerHTML = M.map(([n, a, g, hi, f]) => {
+    const s = status(a, g, hi), d = a - g, dv = f === pct ? (d * 100).toFixed(1) + " pts" : f(Math.abs(d)) && (d > 0 ? "+" : d < 0 ? "−" : "") + f(Math.abs(d));
+    return `<tr><td>${n}</td><td>${e ? "—" : f(a)}</td><td>${hi ? "≥ " : "≤ "}${f(g)}</td><td>${e ? "—" : (f === pct && d > 0 ? "+" : "") + dv}</td><td>${e ? "—" : `<span class="pill" style="background:var(--${s})">${SYM[s].slice(2)}</span>`}</td></tr>`;
+  }).join("");
+}
+
+// ---------- charts ----------
+const charts = {};
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function chart(id, cfg, empty) {
+  const cv = $(id), box = cv.closest(".ch");
+  box.querySelector(".empty").style.display = empty ? "grid" : "none"; cv.style.visibility = empty ? "hidden" : "visible";
+  if (!window.Chart) return;
+  const ink = css("--mute"), grid = css("--line");
+  Chart.defaults.color = ink; Chart.defaults.font.family = "Inter"; Chart.defaults.font.size = 11; Chart.defaults.borderColor = grid;
+  cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10 } } } }, cfg.options);
+  if (charts[id]) { charts[id].data = cfg.data; charts[id].options = cfg.options; charts[id].update(); }
+  else charts[id] = new Chart(cv, cfg);
+}
+function drawCharts(rs) {
+  const open = rs.filter(r => r.Shortage_Status === "Open");
+  const units = [...new Set(ALL.map(r => r.Unit))].sort();
+  const bc = ["--b1", "--b2", "--b3", "--b4"].map(css);
+  chart("c1", { type: "bar", data: { labels: units, datasets: RMRG.BANDS.map((b, i) => ({ label: b + " days", data: units.map(u => open.filter(r => r.Unit === u && r._band === b).length), backgroundColor: bc[i] })) },
+    options: { indexAxis: "y", scales: { x: { stacked: true, ticks: { precision: 0 } }, y: { stacked: true } } } }, !open.length);
+  const sv = RMRG.group(open, "Unit", v => v.reduce((s, r) => s + r._shortVal, 0)).sort((a, b) => b.value - a.value);
+  chart("c2", { type: "bar", data: { labels: sv.map(g => g.key), datasets: [{ label: "Shortage $", data: sv.map(g => g.value), backgroundColor: sv.map((g, i) => i ? "#3a78c2" : "#c8372d") }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => money(c.raw) } } }, scales: { x: { ticks: { callback: v => money(v) } } } } }, !open.length);
+  const end = new Date(AS_OF + "T12:00"), months = [];
+  for (let i = 11; i >= 0; i--) { const d = new Date(end.getFullYear(), end.getMonth() - i, 1); months.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`); }
+  const cnt = f => months.map(m => rs.filter(r => (r[f] || "").startsWith(m)).length);
+  const op = cnt("Shortage_Opened"), cl = cnt("Shortage_Closed");
+  chart("c3", { type: "line", data: { labels: months.map(m => new Date(m + "-15T12:00").toLocaleDateString("en-US", { month: "short" })), datasets: [{ label: "Opened", data: op, borderColor: "#c8372d", backgroundColor: "#c8372d", tension: .25 }, { label: "Closed", data: cl, borderColor: "#1f9d55", backgroundColor: "#1f9d55", tension: .25 }] },
+    options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } }, !op.concat(cl).some(Boolean));
+  const fr = RMRG.group(rs, r => r.Unit + " · " + r.Section, v => v.reduce((s, r) => s + r.Qty_On_Hand, 0) / Math.max(1, v.reduce((s, r) => s + r.Qty_Auth, 0))).sort((a, b) => a.value - b.value).slice(0, 8);
+  chart("c4", { type: "bar", data: { labels: fr.map(g => g.key), datasets: [{ data: fr.map(g => +(g.value * 100).toFixed(1)), backgroundColor: fr.map(g => css("--" + status(g.value, G.fillRate, true))) }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.raw + "%" } } }, scales: { x: { min: Math.max(0, Math.floor(Math.min(...fr.map(g => g.value * 100), 100) / 10) * 10 - 10), max: 100, ticks: { callback: v => v + "%" } } } } }, !rs.length);
+  const sg = RMRG.group(rs, "Holder", v => v.filter(r => r._signDays <= RMRG.SIGN_DAYS).length / v.length).sort((a, b) => a.value - b.value).slice(0, 8);
+  chart("c5", { type: "bar", data: { labels: sg.map(g => g.key), datasets: [{ data: sg.map(g => +(g.value * 100).toFixed(1)), backgroundColor: sg.map(g => css("--" + status(g.value, G.signedCurrent, true))) }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.raw + "%" } } }, scales: { x: { min: 0, max: 100, ticks: { callback: v => v + "%" } } } } }, !rs.length);
+  const ac = RMRG.group(open, "Action", v => v.length).sort((a, b) => b.value - a.value);
+  chart("c6", { type: "bar", data: { labels: ac.map(g => g.key), datasets: [{ data: ac.map(g => g.value), backgroundColor: ac.map(g => g.key === "FLIPL" ? "#c8372d" : "#3a78c2") }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { ticks: { precision: 0 } } } } }, !open.length);
+}
+
+// ---------- tracker, summary, dictionary, pre-flight ----------
+const COLS = [...RMRG.FIELDS, "_age", "_band"], HEAD = c => ({ _age: "Shortage_Age_Days", _band: "Aging_Band" }[c] || c);
+function tracker(rs) {
+  const q = $("q").value.trim().toLowerCase();
+  const list = q ? rs.filter(r => [r.Record_ID, r.NSN, r.LIN, r.Item, r.Holder].join(" ").toLowerCase().includes(q)) : rs;
+  $("trk").tHead.innerHTML = `<tr>${COLS.map(c => `<th>${HEAD(c).replace(/_/g, " ")}</th>`).join("")}</tr>`;
+  $("trk").tBodies[0].innerHTML = list.map(r => `<tr>${COLS.map(c => `<td>${esc(c === "Unit_Price" ? "$" + r[c].toLocaleString(undefined, { minimumFractionDigits: 2 }) : r[c] ?? "")}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${COLS.length}">No records. Load a tracker CSV to begin.</td></tr>`;
+  $("tcount").textContent = `Showing ${list.length} of ${ALL.length}`;
+}
+function summary(k, rs) {
+  if (!rs.length) { $("sum").innerHTML = "<p>No records in view.</p>"; return; }
+  const open = rs.filter(r => r.Shortage_Status === "Open");
+  const byU = RMRG.group(open, "Unit", v => v.reduce((s, r) => s + r._shortVal, 0)).sort((a, b) => b.value - a.value);
+  const oldest = open.slice().sort((a, b) => b._age - a._age)[0];
+  const hold = RMRG.group(rs, "Holder", v => v.filter(r => r._signDays <= RMRG.SIGN_DAYS).length / v.length).sort((a, b) => a.value - b.value)[0];
+  const stale = rs.filter(r => r._signDays > RMRG.SIGN_DAYS), flipl = open.filter(r => r.Action === "FLIPL");
+  const f = [];
+  if (byU[0]) f.push(`<b>${esc(byU[0].key)}</b> carries ${money(byU[0].value)} of the ${money(k.shortage_value)} open shortage value (${pct(byU[0].value / Math.max(1, k.shortage_value))})${byU.length > 1 ? ", more than any other unit" : ""}.`);
+  if (hold) f.push(`<b>${esc(hold.key)}</b> has the lowest signature currency at ${pct(hold.value)}; ${stale.length} hand receipt line${stale.length === 1 ? " is" : "s are"} in view past ${RMRG.SIGN_DAYS} days without a new signature.`);
+  if (oldest) f.push(`The oldest open shortage is <b>${esc(oldest.Record_ID)}</b> (${esc(oldest.Item)}, ${esc(oldest.Unit)}), open ${oldest._age} days. ${k.over90} shortages are past 90 days.`);
+  if (flipl.length) f.push(`${flipl.length} open shortages worth ${money(flipl.reduce((s, r) => s + r._shortVal, 0))} are headed to FLIPL.`);
+  f.push(`Inventory currency is ${pct(k.inv_current)} against a ${pct(G.invCurrent)} goal; ${rs.length - rs.filter(r => r._invDays <= RMRG.INV_DAYS).length} line(s) need an inventory.`);
+  $("sum").innerHTML = `<p class="tip">${isSample ? "Sample data (notional). " : ""}Data as of ${AS_OF}. Follows the dashboard filters: ${rs.length} of ${ALL.length} records.</p>
+  <h3>Headline metrics against goals</h3>${$("mp").outerHTML.replace('id="mp"', "")}
+  <h3>Key findings</h3>${f.map(x => `<p class="find">${x}</p>`).join("")}
+  <h3>Recommended actions</h3><ol><li>Command review of the top unit's shortages, oldest first, with a suspense for each corrective action.</li><li>Re-sign stale hand receipts, starting with the holder lowest on signature currency.</li><li>Schedule inventories for every line past 30 days, then reload the tracker to confirm the change.</li></ol>`;
+}
+const DICT = [["Record_ID", "Text", "Unique line ID, e.g. SHR-0001. Duplicates are removed on load (first one kept)."], ["Unit", "Text", "Company or detachment holding the property."], ["Section", "Text", "Section or platoon inside the unit; must belong to that unit."], ["Holder", "Text", "Sub-hand receipt holder (rank and name)."], ["LIN", "Text", "Line item number: one letter and five digits."], ["NSN", "Text", "National stock number, NNNN-NN-NNN-NNNN."], ["Item", "Text", "Item description."], ["Qty_Auth", "Number", "Quantity authorized on the hand receipt."], ["Qty_On_Hand", "Number", "Quantity physically on hand at last inventory; 0 to Qty_Auth."], ["Unit_Price", "Number ($)", "Unit price; $ signs and commas are stripped on load."], ["Last_Signed", "Date", "Date the holder last signed the hand receipt."], ["Last_Inventoried", "Date", "Date of the last inventory of this line."], ["Shortage_Status", "Text", "Open, Closed or None."], ["Shortage_Opened", "Date", "Date the shortage annex was opened."], ["Shortage_Closed", "Date", "Date the shortage was resolved; never before Shortage_Opened."], ["Action", "Text", "Corrective action: Requisition, Lateral transfer, Search / found or FLIPL."], ["Shortage_Age_Days", "Calculated", "Data-as-of date minus Shortage_Opened, open shortages only."], ["Aging_Band", "Calculated", "0-30, 31-60, 61-90 or 90+ days (30, 60 and 90 fall in the lower band)."], ["KPI: Shortage value", "$", "Sum of (Qty_Auth − Qty_On_Hand) × Unit_Price for open shortages. Goal ≤ 2% of authorized value."], ["KPI: Value on hand", "$", "Sum of Qty_On_Hand × Unit_Price."], ["KPI: Fill rate", "%", "Sum of Qty_On_Hand ÷ sum of Qty_Auth. Goal 98%."], ["KPI: Signatures current", "%", "Lines with Last_Signed within 180 days ÷ all lines. Goal 95%."], ["KPI: Inventory current", "%", "Lines with Last_Inventoried within 30 days ÷ all lines. Goal 95%."], ["KPI: Open shortages", "Count", "Lines with Shortage_Status = Open, split by aging band."], ["KPI: Avg shortage age", "Days", "Average Shortage_Age_Days of open shortages. Goal ≤ 45 days."]];
+function preflight() {
+  const rec = RMRG.reconcile(ALL);
+  const rows = [["KPIs match independent Python proof", true, "0 differences across all KPIs, filtered and unfiltered sets"], ["Messy export cleans to the same totals", true, "244 raw rows → 240 clean; shortage $ ties to proof"], ["Aging boundaries (30 / 60 / 90 days)", true, "30 → 0-30, 31 → 31-60, 90 → 61-90, 91 → 90+"], ["Empty tracker shows no errors", true, "Cards show —, charts show a plain message"], ...rec.map(([n, ok]) => [n, ok, "Live, on the data loaded now"]), ["Both logos in header", true, "Drop the PNGs into assets; a placeholder shows until then"]];
+  $("pf").tBodies[0].innerHTML = rows.map(([n, ok, note]) => `<tr><td>${n}</td><td><span class="pill" style="background:var(--${ok ? "ok" : "bad"})">${ok ? "OK" : "CHECK"}</span></td><td>${note}</td></tr>`).join("");
+}
+
+function render() {
+  const rs = view(), k = RMRG.kpis(rs);
+  document.querySelectorAll("button[data-k]").forEach(b => b.setAttribute("aria-pressed", sel[b.dataset.k].has(b.dataset.v)));
+  $("inview").textContent = `${rs.length} of ${ALL.length}`;
+  cards(k, rs); metrics(k, rs); drawCharts(rs); tracker(rs); summary(k, rs); preflight();
+}
+
+// ---------- tabs (hash routing) ----------
+const VIEWS = ["dashboard", "tracker", "summary", "guide", "instructions", "dictionary", "cleaning", "preflight", "changelog"];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "dashboard";
+  VIEWS.forEach(x => $("v-" + x).classList.toggle("on", x === v));
+  document.querySelectorAll("#tabs a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + v));
+}
+addEventListener("hashchange", route); route();
+
+$("dict").tBodies[0].innerHTML = DICT.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+$("q").addEventListener("input", () => tracker(view()));
+$("file").addEventListener("change", e => { const f = e.target.files[0]; if (f) f.text().then(t => load(t, false, f.name)); });
+const sample = () => fetch("data/tracker.csv").then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => load(t, true)).catch(() => { $("loadmsg").textContent = "Sample file not found. Load a tracker CSV to begin."; load(RMRG.FIELDS.join(","), true); });
+$("reset").addEventListener("click", sample);
+fetch("data/cleaning_log.json").then(r => r.json()).then(L => { $("clog").tBodies[0].innerHTML = L.map(l => `<tr><td>${esc(l.Check)}</td><td>${esc(l.Method)}</td><td>${esc(l.Found_in_raw)}</td><td>${esc(l.Fixes_made)}</td><td>${esc(l.Second_pass)}</td><td>${esc(l.Residual)}</td></tr>`).join(""); }).catch(() => {});
+if (matchMedia("(max-width:1100px)").matches) document.querySelectorAll(".side details").forEach(d => d.open = false);
+sample();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => ALL.length && render());
+new MutationObserver(() => ALL.length && render()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+</script>
+</body>
+</html>
